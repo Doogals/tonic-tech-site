@@ -1,6 +1,6 @@
 // Microsoft Advertising UET tag + conversion events.
 // Conversion goals in Microsoft Ads match on these event actions:
-//   download        - click on any TakeOff .msi link
+//   download        - click on a TakeOff .msi or PlanetSaver installer link
 //   begin_checkout  - click on a Lemon Squeezy checkout link
 (function(w, d, t, u, o) {
   w[u] = w[u] || [], o.ts = (new Date).getTime();
@@ -23,7 +23,7 @@ document.addEventListener('click', function(e) {
   var a = e.target.closest && e.target.closest('a[href]');
   if (!a) return;
   var href = a.href;
-  if (/\.msi(\?|$)/i.test(href)) {
+  if (/\.msi(\?|$)|PlanetSaver-Setup\.exe/i.test(href)) {
     // A download does not navigate away, so the beacon has time to send.
     window.uetq.push('event', 'download', {});
   } else if (/lemonsqueezy\.com\/checkout/i.test(href)) {
